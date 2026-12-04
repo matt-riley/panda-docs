@@ -1,0 +1,3 @@
+# Keep local Worker runtime installation disabled; this site ships assets only.
+allowBuilds:
+  workerd: false

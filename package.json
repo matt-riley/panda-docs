@@ -1,0 +1,32 @@
+{
+  "name": "panda-docs",
+  "version": "1.0.0",
+  "description": "Documentation for the Panda coding harness",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "test": "node --test .pi/verify/site.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "dependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@effect/platform-bun": "^4.2.0",
+    "@effect/platform-node": "^4.2.0",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "^4.2.0"
+  },
+  "devDependencies": {
+    "marked": "^18.4.0"
+  }
+}

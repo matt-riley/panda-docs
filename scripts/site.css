@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+  --ink: #192720;
+  --muted: #526359;
+  --paper: #fafbf7;
+  --line: #d9e3da;
+  --accent: #15543d;
+  font: 100%/1.65 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid #256c52; outline-offset: 4px; }
+.skip { position: fixed; left: 1rem; top: .5rem; z-index: 1; transform: translateY(-200%); padding: .4rem .8rem; background: white; }
+.skip:focus { transform: none; }
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header > div, .shell { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.site-header > div { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 4rem; }
+.brand { display: inline-flex; gap: .55rem; align-items: center; font-size: 1.15rem; font-weight: 740; color: var(--ink); text-decoration: none; }
+.brand span { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: .45rem; color: #fff; background: var(--accent); font: 700 1rem ui-monospace, monospace; }
+.brand small, .source { font-size: .85rem; color: var(--muted); }
+.shell { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); padding-block: 3rem 5rem; }
+nav p, .eyebrow { color: var(--muted); font: 700 .72rem/1.6 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+nav ul, .cards { list-style: none; padding: 0; }
+nav li { margin: .2rem 0; }
+nav a { display: block; padding: .35rem .6rem; border-radius: .3rem; color: var(--muted); text-decoration: none; font-size: .9rem; }
+nav a:hover, nav a[aria-current] { color: var(--accent); background: #e9f2e8; }
+nav a[aria-current] { font-weight: 700; }
+main { min-width: 0; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.16; letter-spacing: -.025em; }
+h1 { margin: .3em 0 .6em; font-size: clamp(2.2rem, 6.5vw, 4.15rem); text-wrap: balance; }
+h2 { margin-top: 2rem; font-size: 1.6rem; }
+article { max-width: 72ch; }
+article h1 { font-size: clamp(2.05rem, 5vw, 3.05rem); }
+article footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; font-size: .9rem; }
+.lede { max-width: 55ch; font-size: clamp(1.05rem, 2.3vw, 1.25rem); color: var(--muted); }
+.button { display: inline-flex; gap: .6rem; margin: .5rem 0 1.6rem; padding: .65rem 1rem; border-radius: .4rem; background: var(--accent); color: white; font-weight: 650; text-decoration: none; }
+.button:hover { background: #103f2e; }
+code { font: .88em ui-monospace, Menlo, monospace; background: #eaf0e8; padding: .13em .28em; border-radius: .24rem; }
+pre { padding: 1.15rem; border-radius: .45rem; overflow: auto; background: #182820; color: #eef6eb; }
+pre code { background: transparent; padding: 0; }
+.terminal { background: #182820; color: #eef6eb; border-radius: .55rem; }
+.terminal > div { padding: .65rem 1.15rem; border-bottom: 1px solid #41574a; color: #bbe0c7; font: .72rem ui-monospace, monospace; letter-spacing: .12em; }
+.terminal pre { margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: .75rem; }
+.cards a { display: block; height: 100%; padding: .85rem; border: 1px solid var(--line); border-radius: .45rem; text-decoration: none; }
+.cards a:hover { border-color: var(--accent); }
+.cards span { display: block; color: var(--muted); margin-top: .35rem; font-size: .92rem; }
+video { display: block; width: 100%; max-height: 34rem; margin: 1.5rem 0; background: #182820; border-radius: .45rem; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; }
+th, td { border-bottom: 1px solid var(--line); padding: .4rem .65rem; text-align: left; }
+@media (max-width: 48rem) {
+  .shell { display: block; padding-block: 1rem 3rem; }
+  nav { border-bottom: 1px solid var(--line); margin-bottom: 1.8rem; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .15rem .3rem; }
+}
