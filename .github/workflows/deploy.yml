@@ -1,20 +1,15 @@
 name: Deploy production
 
 on:
-  workflow_dispatch:
-    inputs:
-      confirm:
-        description: Deploy to panda.mattriley.tools
-        type: boolean
-        required: true
-        default: false
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   deploy:
-    if: github.repository == 'matt-riley/panda-docs' && github.ref == 'refs/heads/main' && inputs.confirm
+    if: github.repository == 'matt-riley/panda-docs'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

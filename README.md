@@ -25,16 +25,31 @@ output with no request handler or public workers.dev alias. The Alchemy Stack re
 without making it public or binding it to the site. Preview with `pnpm alchemy plan`
 using the connected Alchemy profile; deploy only after approval.
 
-GitHub Actions runs `pnpm test` and `pnpm build` on pull requests and pushes to
-`main`, fetching the exact commit in `content.lock`. It does not deploy to Cloudflare.
+## Production deployment
 
-The separate **Deploy production** workflow only runs from `main` when manually
-dispatched with confirmation. Before enabling it, restrict the GitHub
-`production` environment to `main`, configure a required reviewer, and
-provision the environment's Cloudflare account and scoped token secrets.
-After approval, the job tests the pinned content and runs Alchemy's credential
-preflight before deploying the existing `live_mattriley` stage. There are no PR
-deployments or cleanup jobs.
+Pull requests test and build the site without Cloudflare credentials. Each push to
+`main` runs **Deploy production**: fetch the pinned content, test it, check the
+Cloudflare environment, then deploy the existing `live_mattriley` stage (Alchemy
+runs `pnpm build` for the static site). No PR deployments or cleanup.
+
+**One-time bootstrap, before landing the workflow:** restrict the GitHub
+`production` environment to `main` and configure a required reviewer if approval
+is wanted. Following [Alchemy's CI guide](https://alchemy.run/environments/ci.md),
+use a separate local `admin` profile with Cloudflare token-management rights
+(API token/key, not OAuth) and GitHub access to write environment secrets.
+Never put those admin credentials in Actions.
+
+```sh
+pnpm alchemy profile create admin
+pnpm alchemy profile edit --profile admin
+export MATTRILEY_TOOLS_ZONE_ID='<Cloudflare zone ID for mattriley.tools>'
+pnpm alchemy deploy --config stacks/github.ts --profile admin --stage production
+gh secret list --env production
+```
+
+The bootstrap stack mints the deploy token and writes `CLOUDFLARE_API_TOKEN`
+and `CLOUDFLARE_ACCOUNT_ID` into that environment. Reapply the same stack and
+stage to change its policy. To retry a failed deployment, rerun the Actions job.
 
 ## Video examples
 

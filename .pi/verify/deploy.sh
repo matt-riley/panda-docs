@@ -7,10 +7,9 @@ trap 'rm -rf "$work"' EXIT
 ruby -ryaml -e '
   wf = YAML.load_file(ARGV.fetch(0))
   trigger = wf.fetch("on") { wf.fetch(true) }
-  abort unless trigger.keys == ["workflow_dispatch"]
-  abort unless trigger.dig("workflow_dispatch", "inputs", "confirm", "default") == false
+  abort "expected main push only" unless trigger == {"push" => {"branches" => ["main"]}}
   job = wf.fetch("jobs").fetch("deploy")
-  abort unless job.fetch("if") == "github.repository == \x27matt-riley/panda-docs\x27 && github.ref == \x27refs/heads/main\x27 && inputs.confirm"
+  abort unless job.dig("environment", "name") == "production"
   print job.fetch("steps").last.fetch("run")
 ' .github/workflows/deploy.yml > "$work/step"
 

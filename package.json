@@ -27,6 +27,7 @@
     "effect": "^4.2.0"
   },
   "devDependencies": {
+    "@alchemy.run/github": "2.0.0-beta.88",
     "marked": "^18.4.0"
   }
 }
