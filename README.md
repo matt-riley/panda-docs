@@ -28,6 +28,14 @@ using the connected Alchemy profile; deploy only after approval.
 GitHub Actions runs `pnpm test` and `pnpm build` on pull requests and pushes to
 `main`, fetching the exact commit in `content.lock`. It does not deploy to Cloudflare.
 
+The separate **Deploy production** workflow only runs from `main` when manually
+dispatched with confirmation. Before enabling it, restrict the GitHub
+`production` environment to `main`, configure a required reviewer, and
+provision the environment's Cloudflare account and scoped token secrets.
+After approval, the job tests the pinned content and runs Alchemy's credential
+preflight before deploying the existing `live_mattriley` stage. There are no PR
+deployments or cleanup jobs.
+
 ## Video examples
 
 Record a Panda workflow and export an MP4 plus an English WebVTT caption file.
