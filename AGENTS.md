@@ -18,13 +18,16 @@ Panda's `README.md` sections and selected `docs/*.md` at the commit pinned in `c
 
 ## Checks
 
-Run all three CI checks before handoff:
+Run all four CI checks before handoff:
 
 ```sh
 pnpm test                    # node --test .pi/verify/site.mjs; builds fixtures in temp dirs
 pnpm build                   # writes dist/ (gitignored and wiped on every run)
+pnpm test:layout             # Playwright checks on dist/; run after pnpm build
 bash .pi/verify/deploy.sh    # runs the deploy workflow step with fake creds, no Cloudflare calls
 ```
+
+`pnpm test:layout` needs Chromium once: `pnpm exec playwright-core install --only-shell chromium`.
 
 No linter or type-check is configured; don't look for a `pnpm lint` or `tsc` step.
 
@@ -56,7 +59,7 @@ approval.
 
 ## Deploy and CI
 
-- `pull_request` runs CI: fetch the pinned Panda commit, install, test, build, deploy-script check.
+- `pull_request` runs CI: fetch the pinned Panda commit, install, test, build, layout check, deploy-script check.
 - Every push to `main` runs **Deploy production** against the `production` GitHub environment and
   the `live_mattriley` Alchemy stage. Don't push to `main` or merge a PR without explicit
   approval. Store Cloudflare credentials in environment secrets, never in the repo or workflow files.
