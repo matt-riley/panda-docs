@@ -794,6 +794,7 @@ p, ul, ol {
 
 .desk-item {
   position: relative;
+  min-width: 0;
   appearance: none;
   background: transparent;
   border: 0;
@@ -810,7 +811,8 @@ p, ul, ol {
 .desk-item svg {
   display: block;
   width: 3.7rem;
-  height: 3.7rem;
+  max-width: 100%;
+  height: auto;
 }
 
 .desk-item[data-knocked="true"] {
@@ -1263,20 +1265,29 @@ video {
   box-shadow: 4px 4px 0 var(--ink);
 }
 
-/* Graph-paper tables */
+/* Guide tables */
 table {
-  display: block;
-  max-width: 100%;
-  overflow: auto;
+  width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
   font-size: var(--text-sm);
-  background-color: #fbfcf7;
-  background-image:
-    linear-gradient(to right, rgba(57, 179, 166, 0.2) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(57, 179, 166, 0.2) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background: var(--paper-bright);
   border: 1.5px solid var(--ink);
+}
+
+.table-scroll {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.table-scroll table {
+  min-width: 35rem;
+  margin: 0;
+}
+
+th:first-child:nth-last-child(2) {
+  width: 28%;
+  min-width: 6.25rem;
 }
 
 th, td {
@@ -1284,6 +1295,19 @@ th, td {
   padding: 0.55rem 0.75rem;
   text-align: left;
   vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--paper);
+}
+
+th:first-child:nth-last-child(2),
+td:first-child:nth-last-child(2) {
+  overflow-wrap: normal;
+}
+
+td:first-child:nth-last-child(2) {
+  font-weight: 700;
 }
 
 th {
@@ -1477,8 +1501,16 @@ article footer::before {
     right: -0.6rem;
   }
 
+  .desk-ledge {
+    gap: clamp(0.4rem, 2vw, 1.75rem);
+  }
+
   .page-cover h1 {
     max-width: 85%;
+  }
+
+  th, td {
+    padding-inline: 0.5rem;
   }
 }
 

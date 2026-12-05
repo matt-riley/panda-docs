@@ -207,6 +207,9 @@ importers:
       marked:
         specifier: ^18.4.0
         version: 18.4.0
+      playwright-core:
+        specifier: 1.65.1
+        version: 1.65.1
 
 packages:
 
@@ -860,6 +863,11 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
+  playwright-core@1.65.1:
+    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   readdirp@5.1.1:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
@@ -1420,6 +1428,8 @@ snapshots:
   pend@1.2.0: {}
 
   picomatch@4.0.7: {}
+
+  playwright-core@1.65.1: {}
 
   readdirp@5.1.1: {}
 

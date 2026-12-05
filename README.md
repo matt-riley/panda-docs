@@ -24,6 +24,10 @@ public workers.dev alias. The Alchemy stack serves public R2 media at <https://p
 The site Worker has no bucket binding.
 Preview with `pnpm alchemy plan` using the connected Alchemy profile; deploy only after approval.
 
+To run the browser layout checks, install Chromium once with
+`pnpm exec playwright-core install --only-shell chromium`, then run `pnpm test:layout`
+after building. CI runs these checks on every pull request.
+
 ## Production deployment
 
 Pull requests test and build the site without Cloudflare credentials; they don't deploy

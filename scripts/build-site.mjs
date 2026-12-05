@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
-import { Marked, Parser, TextRenderer, lexer } from "marked";
+import { Marked, Parser, Renderer, TextRenderer, lexer } from "marked";
 import * as art from "./art.mjs";
 
 const sha = readFileSync("content.lock", "utf8").trim();
@@ -45,6 +45,12 @@ function render(markdown, file) {
   const text = new TextRenderer();
   const markdownRenderer = new Marked({ renderer: {
     html({ text }) { return escape(text); },
+    table(token) {
+      const table = Renderer.prototype.table.call(this, token);
+      if (token.header.length < 3) return table;
+      const label = token.header.map(({ tokens }) => Parser.parseInline(tokens, { renderer: text })).join(", ");
+      return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escape(label)}">${table}</div>\n`;
+    },
     heading(token) {
       const label = Parser.parseInline(token.tokens, { renderer: text });
       const base = label.toLowerCase().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replaceAll(" ", "-") || "section";

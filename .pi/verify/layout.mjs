@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { globSync } from "node:fs";
+import { join } from "node:path";
+import { after, before, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright-core";
+
+const dist = fileURLToPath(new URL("../../dist/", import.meta.url));
+const origin = "https://panda-docs.test";
+const pages = globSync("**/*.html", { cwd: dist }).sort();
+assert.ok(pages.includes("sessions/index.html"), "Build the site with pnpm build first");
+
+let browser;
+let page;
+before(async () => {
+  browser = await chromium.launch();
+  page = await browser.newPage();
+  // Exercise the built pages and stylesheet without a web server or external requests.
+  await page.route("**/*", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    const path = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
+    return route.fulfill({ path: join(dist, path) });
+  });
+});
+after(async () => { await browser?.close(); });
+
+for (const width of [320, 834, 1440]) {
+  test(`published pages keep their content readable at ${width}px`, async () => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const file of pages) {
+      await page.goto(`${origin}/${file}`);
+      const problems = await page.locator("main").evaluate((main) => {
+        const problems = [];
+        const viewport = document.documentElement.clientWidth;
+        for (const element of main.querySelectorAll("h1, h2, h3, pre, video, .table-scroll, table, .terminal-bar")) {
+          if (element.matches(".table-scroll table")) continue;
+          const { left, right } = element.getBoundingClientRect();
+          if (left < -1 || right > viewport + 1) {
+            problems.push(`${element.tagName} extends beyond the viewport`);
+          }
+        }
+
+        for (const table of main.querySelectorAll("table")) {
+          if (table.tHead.rows[0].cells.length !== 2) continue;
+          for (const row of table.rows) {
+            const label = row.cells[0];
+            const text = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+            const range = document.createRange();
+            for (let node = text.nextNode(); node; node = text.nextNode()) {
+              for (const word of node.data.matchAll(/\S+/g)) {
+                range.setStart(node, word.index);
+                range.setEnd(node, word.index + word[0].length);
+                if (range.getClientRects().length > 1) {
+                  problems.push(`Table label wraps inside “${word[0]}” in “${label.textContent}”`);
+                }
+              }
+            }
+          }
+        }
+
+        const ledge = main.querySelector(".desk-ledge");
+        if (ledge && ledge.scrollWidth > ledge.clientWidth + 1) {
+          problems.push("The desk controls extend beyond the clipped ledge");
+        }
+        return problems;
+      });
+      assert.deepEqual(problems, [], file);
+    }
+  });
+}
+
+test("wide provider tables can be scrolled with a keyboard on mobile", async () => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto(`${origin}/model-providers/`);
+  const regions = page.getByRole("region").filter({ has: page.getByRole("table") });
+  const count = await regions.count();
+  assert.ok(count > 0, "Expected at least one named table region");
+  for (const region of await regions.all()) {
+    await region.focus();
+    assert.ok(await region.evaluate((element) => document.activeElement === element));
+    await region.press("ArrowRight");
+    await page.waitForFunction((element) => element.scrollLeft > 0, await region.elementHandle(), { timeout: 2000 });
+  }
+});

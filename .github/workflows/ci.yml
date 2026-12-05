@@ -34,4 +34,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm exec playwright-core install --with-deps --only-shell chromium
+      - run: pnpm test:layout
       - run: bash .pi/verify/deploy.sh
