@@ -107,16 +107,21 @@
 
   // Copy button on install terminal slip
   const copyBtn = document.querySelector("[data-copy-install]");
-  if (copyBtn && navigator.clipboard) {
+  if (copyBtn && !navigator.clipboard) {
+    // No Clipboard API (e.g. plain HTTP); the command stays selectable
+    copyBtn.hidden = true;
+  } else if (copyBtn) {
+    const label = copyBtn.textContent;
+    let copiedTimer = null;
     copyBtn.addEventListener("click", async () => {
       const text = copyBtn.dataset.copyInstall || "";
       try {
         await navigator.clipboard.writeText(text);
-        const orig = copyBtn.textContent;
         copyBtn.textContent = "Copied";
         copyBtn.dataset.copied = "true";
-        setTimeout(() => {
-          copyBtn.textContent = orig;
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(() => {
+          copyBtn.textContent = label;
           copyBtn.dataset.copied = "false";
         }, 1600);
       } catch {
