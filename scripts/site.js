@@ -1,5 +1,5 @@
 (() => {
-  // Interactive knocked-over desk shelf on the home page
+  // Knock over or reset items on the homepage desk
   const shelf = document.querySelector("[data-panda-desk]");
   if (shelf) {
     const items = Array.from(shelf.querySelectorAll("[data-desk-item]"));
@@ -9,9 +9,9 @@
     const paw = shelf.querySelector("[data-panda-paw]");
 
     const notes = {
-      mug: "Panda swatted the coffee mug. Good thing it was empty.",
-      plant: "The succulent is horizontal now. Panda maintains eye contact.",
-      pencil: "Pen cup knocked over. Every pen rolled under the desk.",
+      mug: "Panda swatted the empty coffee mug.",
+      plant: "The succulent is on its side, and Panda hasn't broken eye contact.",
+      pencil: "Every pen rolled under the desk when Panda knocked over the pen cup.",
     };
 
     const updateStatus = (lastKey, justKnocked) => {
@@ -21,13 +21,13 @@
       }
       if (!status) return;
       if (knockedCount === 0) {
-        status.textContent = "Click an object on the desk shelf to see what Panda does.";
+        status.textContent = "Choose a desk item for Panda to knock over.";
       } else if (knockedCount === items.length) {
-        status.textContent = "All three desk items knocked over. Panda looks deeply satisfied.";
+        status.textContent = "All three desk items are down, and Panda looks pleased.";
       } else if (justKnocked && notes[lastKey]) {
         status.textContent = notes[lastKey];
       } else {
-        status.textContent = "Put it back upright. Panda is already eyeing it again.";
+        status.textContent = "Panda is eyeing the item you just set upright.";
       }
     };
 

@@ -17,14 +17,14 @@ function fromPanda(file) {
 }
 
 const guides = [
-  { slug: "getting-started", title: "Getting started", note: "start here (duh)", sections: ["Run on macOS", "Offline session transfer on Linux"] },
-  { slug: "sessions", title: "Sessions and tools", note: "pick up where you left off", sections: ["Use a session", "Prompt, tools and sessions"] },
-  { slug: "model-providers", title: "Model providers and routing", note: "bring your own model", source: "docs/native-providers.md" },
-  { slug: "workspaces", title: "Workspaces and terminal", note: "scrollback & friends", source: "docs/terminal-workspaces.md" },
-  { slug: "workspace-resources", title: "Workspace trust, packages and MCP", note: "trust, but verify", source: "docs/workspace-resources.md" },
-  { slug: "codemode", title: "Codemode", note: "tools, composed in JS", sections: ["Codemode"] },
-  { slug: "scripting", title: "Scripting and RPC", note: "--print it, pipe it", sections: ["Scripting"] },
-  { slug: "configuration", title: "Configuration and diagnostics", note: "for when things go sideways", sections: ["Settings and Markdown resources", "Offline diagnostics"] },
+  { slug: "getting-started", title: "Getting started", note: "macOS setup and offline transfers on Linux", sections: ["Run on macOS", "Offline session transfer on Linux"] },
+  { slug: "sessions", title: "Sessions and tools", note: "resume a local session", sections: ["Use a session", "Prompt, tools and sessions"] },
+  { slug: "model-providers", title: "Model providers and routing", note: "connect your model", source: "docs/native-providers.md" },
+  { slug: "workspaces", title: "Workspaces and terminal", note: "terminal scrollback", source: "docs/terminal-workspaces.md" },
+  { slug: "workspace-resources", title: "Workspace trust, packages and MCP", note: "review a checkout before trusting it", source: "docs/workspace-resources.md" },
+  { slug: "codemode", title: "Codemode", note: "combine tools in JavaScript", sections: ["Codemode"] },
+  { slug: "scripting", title: "Scripting and RPC", note: "use --print in a pipeline", sections: ["Scripting"] },
+  { slug: "configuration", title: "Configuration and diagnostics", note: "settings and offline diagnostics", sections: ["Settings and Markdown resources", "Offline diagnostics"] },
 ].map((page, i) => ({ ...page, page: i + 1, href: `/${page.slug}/` }));
 const readme = lexer(fromPanda("README.md"));
 const bySource = new Map(guides.filter((page) => page.source).map((page) => [page.source, page.href]));
@@ -105,7 +105,7 @@ ${art.sprite}
       </div>
       <ul>${nav}</ul>
       <aside class="cloud-note" aria-label="Desk note">
-        <p>psst! if Panda walks across your keyboard, your local sessions are still saved on disk.</p>
+        <p>Panda saves your local sessions on disk.</p>
       </aside>
     </nav>
     <main id="main">${content}</main>
@@ -187,12 +187,12 @@ const landing = `<section class="cover-spread">
     <button class="desk-item" type="button" data-desk-item="pencil" data-knocked="false" aria-pressed="false" aria-label="Pen cup on desk">${art.pencilCup}</button>
   </div>
   <div class="desk-caption">
-    <p data-desk-status aria-live="polite">Click an object on the desk shelf to see what Panda does.</p>
+    <p data-desk-status aria-live="polite">Choose a desk item for Panda to knock over.</p>
     <button class="desk-reset" type="button" data-desk-reset hidden>Tidy the desk</button>
   </div>
 </div>
 <div class="install">
-  <p class="scrawl scrawl-install" aria-hidden="true">copy this first! ${art.doodle("arrow")}</p>
+  <p class="scrawl scrawl-install" aria-hidden="true">copy this first ${art.doodle("arrow")}</p>
   <div class="terminal">
     <div class="terminal-bar">
       <span>Install with Homebrew</span>
@@ -203,14 +203,14 @@ panda --version</code></pre>
   </div>
 </div>
 ${players.get("/") ?? ""}
-<h2>Find your workflow</h2>
+<h2>Guides by task</h2>
 <ul class="cards">
-  <li class="card-lined"><a href="/sessions/"><span class="card-page">see p${pageOf("sessions")}</span><strong>Work in a session</strong><span>Plan a change, run tools, and resume where you left off.</span></a></li>
+  <li class="card-lined"><a href="/sessions/"><span class="card-page">see p${pageOf("sessions")}</span><strong>Work in a session</strong><span>Plan a change, run tools, and resume the session later.</span></a></li>
   <li class="card-pink"><a href="/model-providers/"><span class="card-page">see p${pageOf("model-providers")}</span><strong>Connect a model</strong><span>Choose a provider or configure model routing.</span></a></li>
   <li class="card-graph"><a href="/workspace-resources/"><span class="card-page">see p${pageOf("workspace-resources")}</span><strong>Set up a workspace</strong><span>Manage trust, Markdown packages, and MCP servers.</span></a></li>
 </ul>
 <aside class="hey-box" aria-label="Thanks">
-  <p><strong>HEY!</strong> thank you for picking up Panda</p>
+  <p><strong>thanks</strong> for picking up Panda</p>
   <span class="hey-doodles" aria-hidden="true">${art.doodle("star", "c-yellow")}${art.doodle("sparkle", "c-blue")}${art.doodle("star", "c-green")}</span>
 </aside>`;
 
