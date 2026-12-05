@@ -41,7 +41,8 @@ const escape = (value) => value.replace(/[&<>"']/g, (c) => ({
 })[c]);
 
 function render(markdown, file) {
-  const ids = new Set(["main"]);
+  // Heading ids must not collide with ids the page shell and artwork already use.
+  const ids = new Set(Array.from(layout("", "").matchAll(/\sid="([^"]+)"/g), ([, id]) => id));
   const text = new TextRenderer();
   const markdownRenderer = new Marked({ renderer: {
     html({ text }) { return escape(text); },
