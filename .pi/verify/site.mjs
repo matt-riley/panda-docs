@@ -30,6 +30,8 @@ test("build publishes the pinned Panda user guides with site links and no intern
   assert.match(page("index.html"), new RegExp("github.com/matt-riley/panda/tree/" + pin.trim()));
   const gettingStarted = page("getting-started/index.html");
   assert.match(gettingStarted, /brew install matt-riley\/tools\/panda/);
+  assert.match(gettingStarted, /<code class="hljs language-sh"><span class="hljs-title function_">cargo<\/span> install <span class="hljs-params">--locked<\/span>/);
+  assert.match(page("model-providers/index.html"), /<code class="hljs language-json">.*<span class="hljs-attr">&quot;virtualModels&quot;<\/span>/s);
   assert.match(gettingStarted, /href="\/model-providers\/">Provider and routing guide/);
   assert.doesNotMatch(gettingStarted, /<video|initial-plan|Test and fuzz/);
   assert.match(page("sessions/index.html"), /href="\/workspaces\/#terminal-scrollback"/);

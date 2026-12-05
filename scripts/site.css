@@ -1255,6 +1255,50 @@ pre code {
   font-size: var(--text-sm);
 }
 
+/* Syntax highlighting (build-time highlight.js classes), marker colours on the black slip.
+   Every colour keeps at least 5:1 contrast against --terminal-bg. */
+.hljs-comment,
+.hljs-punctuation,
+.hljs-meta {
+  color: var(--terminal-muted);
+}
+
+.hljs-comment {
+  font-style: italic;
+}
+
+.hljs-string,
+.hljs-regexp {
+  color: var(--star-yellow);
+}
+
+.hljs-attr,
+.hljs-property,
+.hljs-params {
+  color: #78cef5;
+}
+
+.hljs-number,
+.hljs-literal {
+  color: #ff98c4;
+}
+
+.hljs-keyword,
+.hljs-operator {
+  color: var(--card);
+}
+
+.hljs-built_in,
+.hljs-title.function_ {
+  color: var(--star-green);
+}
+
+.hljs-variable,
+.hljs-template-variable,
+.hljs-subst {
+  color: var(--star-teal);
+}
+
 video {
   display: block;
   width: 100%;

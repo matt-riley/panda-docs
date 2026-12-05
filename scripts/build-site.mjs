@@ -1,8 +1,27 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
+import hljs from "highlight.js/lib/core";
+import bash from "highlight.js/lib/languages/bash";
+import javascript from "highlight.js/lib/languages/javascript";
+import json from "highlight.js/lib/languages/json";
 import { Marked, Parser, Renderer, TextRenderer, lexer } from "marked";
 import * as art from "./art.mjs";
+
+// highlight.js colours only shell builtins, so also mark each command word and its options.
+hljs.registerLanguage("bash", (api) => {
+  const language = bash(api);
+  language.contains.push(
+    {
+      scope: "title.function",
+      match: /(?<=^[ \t]*|[|&;][ \t]*)(?!(?:if|then|else|elif|fi|for|while|until|do|done|case|esac|function)\b)[A-Za-z_.\/][\w.\/+-]*(?![\w.\/+-]*=)/,
+    },
+    { scope: "params", match: /(?<=\s)--?[A-Za-z][\w-]*/ },
+  );
+  return language;
+});
+hljs.registerLanguage("javascript", javascript);
+hljs.registerLanguage("json", json);
 
 const sha = readFileSync("content.lock", "utf8").trim();
 if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("content.lock must contain a 40-character commit SHA");
@@ -40,12 +59,22 @@ const escape = (value) => value.replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[c]);
 
+// Highlight at build time; untagged or unknown languages stay plain text.
+function highlight(code, lang) {
+  const language = hljs.getLanguage(lang) ? lang : "";
+  const html = language ? hljs.highlight(code, { language }).value : escape(code);
+  return `<code${language ? ` class="hljs language-${escape(language)}"` : ""}>${html}</code>`;
+}
+
 function render(markdown, file) {
   // Heading ids must not collide with ids the page shell and artwork already use.
   const ids = new Set(Array.from(layout("", "").matchAll(/\sid="([^"]+)"/g), ([, id]) => id));
   const text = new TextRenderer();
   const markdownRenderer = new Marked({ renderer: {
     html({ text }) { return escape(text); },
+    code({ text, lang }) {
+      return `<pre>${highlight(text.replace(/\n$/, ""), (lang ?? "").split(/\s/)[0])}</pre>\n`;
+    },
     table(token) {
       const table = Renderer.prototype.table.call(this, token);
       if (token.header.length < 3) return table;
@@ -205,8 +234,7 @@ const landing = `<section class="cover-spread">
       <span>Install with Homebrew</span>
       <button class="copy-btn" type="button" data-copy-install="brew install matt-riley/tools/panda">Copy</button>
     </div>
-    <pre><code>brew install matt-riley/tools/panda
-panda --version</code></pre>
+    <pre>${highlight("brew install matt-riley/tools/panda\npanda --version", "bash")}</pre>
   </div>
 </div>
 ${players.get("/") ?? ""}
