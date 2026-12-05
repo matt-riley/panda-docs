@@ -51,7 +51,7 @@ approval.
 - `video/manifest.json` maps a known route to a public HTTPS MP4 (optional WebM and poster) and a
   WebVTT file in `video/captions/`. The build rejects unknown routes, non-HTTPS or credentialed
   URLs, missing caption files and non-WebVTT content, and never fetches or bundles media.
-- The private R2 `Bucket` in `alchemy.run.ts` has no site binding by design. Don't remove it as
+- The public media R2 `Bucket` in `alchemy.run.ts` has no site binding by design. Don't remove it as
   dead code.
 
 ## Deploy and CI

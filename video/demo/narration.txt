@@ -1,0 +1,9 @@
+An empty shopping basket gets free delivery. Add a book, and suddenly there’s a delivery charge. Somewhere in this little checkout, a boundary check is wrong.
+
+Let’s open Panda in the checkout repository. We’ll start in plan mode. Panda can search the workspace and read the pricing code while we decide what to change.
+
+Here’s the rule. Delivery is free when the subtotal reaches fifty pounds. The comparison in the file is the other way round. That explains the empty basket. It also tells us which values to test. Just below fifty pounds, delivery should still cost money. At exactly fifty, it should be free.
+
+Switch to code mode and ask Panda to fix the comparison and run the regression test. The diff shows the change in place. Now look at the test result. Both sides of the threshold behave as expected.
+
+Let’s close Panda and open it again. Imagine coming back to this tomorrow. You remember the symptom, but you’ve forgotten the session name. Open the session picker and type “empty basket”. Panda searches the transcript in this workspace. Select the match, and there’s the original report, the edit, and the test result, ready for the next question.

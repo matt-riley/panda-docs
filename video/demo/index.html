@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920,height=1080">
+  <title>Panda · The empty basket</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); font: 34px var(--font-type); }
+    main { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+      background-color: var(--mat);
+      background-image: linear-gradient(90deg,var(--mat-grid) 1px,transparent 1px),linear-gradient(var(--mat-grid) 1px,transparent 1px);
+      background-size: 32px 32px; }
+    header { position: absolute; inset: 18px 64px auto; display: flex; justify-content: space-between; align-items: center; }
+    header b, header span { padding: 4px 18px; background: var(--paper); }
+    header b { transform: rotate(-1.5deg); }
+    header span { background: var(--card); font-size: 27px; transform: rotate(1deg); }
+    video { position: absolute; top: 78px; left: 96px; width: 1728px; height: 972px;
+      background: var(--terminal-bg); outline: 5px solid var(--paper); box-shadow: 9px 10px var(--ink); }
+    article { position: absolute; inset: 42px; display: grid; grid-template-columns: 57% 43%;
+      background: var(--ink); box-shadow: 10px 10px var(--ink); }
+    .cover { padding: 110px 64px; background-image: var(--speckle); }
+    h1 { margin: 100px 0 0; font: bold 100px/1.16 var(--font-strip); }
+    h1 span { display: table; background: var(--paper-bright); padding: 0 14px 9px; margin-bottom: 15px; transform: rotate(-2deg); }
+    h1 span:nth-child(2) { transform: rotate(1deg); }
+    .issue { display: inline-block; margin: 0; padding: 7px 16px; background: var(--star-yellow); transform: rotate(-2deg); }
+    figure { margin: 0; background: var(--paper-pink); padding: 58px 50px 0; }
+    figcaption { font: 52px var(--font-body); }
+    img { display: block; margin: 15px auto; width: 95%; height: 790px; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="72" data-width="1920" data-height="1080">
+    <header><b>panda docs</b><span>checkout / delivery pricing</span></header>
+    <video id="session" class="clip" src="session.mp4" muted playsinline data-start="6" data-duration="63" data-track-index="0"></video>
+    <article id="intro" class="clip" data-start="0" data-duration="6" data-track-index="1">
+      <div class="cover"><p class="issue">Issue #1 / terminal walkthrough</p>
+        <h1><span>Why does an</span><span>empty basket</span><span>get free delivery?</span></h1>
+      </div>
+      <figure><figcaption>panda docs</figcaption><img src="panda.svg" alt="Panda, the tuxedo cat"></figure>
+    </article>
+    <article class="clip" id="outro" data-start="69" data-duration="3" data-track-index="1" style="display:grid;place-items:center;grid-template-columns:1fr">
+      <p class="issue">panda.mattriley.tools</p>
+    </article>
+    <audio id="narrator" src="narration.mp3" data-start="0.5" data-duration="68.96" data-track-index="2"></audio>
+  </main>
+  <script>
+    window.__timelines = {};
+    window.__timelines["main"] = gsap.timeline({ paused: true })
+      .from("h1", { y: 22, opacity: 0, duration: 0.45 }, 0)
+      .to("#intro", { opacity: 0, duration: 0.3 }, 5.7);
+  </script>
+</body>
+</html>

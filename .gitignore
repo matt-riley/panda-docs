@@ -3,3 +3,9 @@
 /.alchemy/
 /.pi/cache/
 /.pi/runs/
+
+/video/demo/*.mp4
+!/video/demo/panda-demo.mp4
+/video/demo/*.mp3
+/video/demo/tokens.css
+/video/demo/panda.svg

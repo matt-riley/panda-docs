@@ -20,7 +20,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 Open <http://127.0.0.1:8000/>. The deployment target is an assets-only Cloudflare Worker at
 <https://panda.mattriley.tools>. It serves the same `dist/` files with no request handler or
-public workers.dev alias. The Alchemy stack keeps the R2 bucket private and unbound to the site.
+public workers.dev alias. The Alchemy stack serves public R2 media at <https://panda-media.mattriley.tools>.
+The site Worker has no bucket binding.
 Preview with `pnpm alchemy plan` using the connected Alchemy profile; deploy only after approval.
 
 ## Production deployment
@@ -28,7 +29,9 @@ Preview with `pnpm alchemy plan` using the connected Alchemy profile; deploy onl
 Pull requests test and build the site without Cloudflare credentials; they don't deploy
 or run cleanup. Each push to `main` runs **Deploy production**, which fetches the pinned
 content, tests it, checks the Cloudflare environment, then deploys the existing
-`live_mattriley` stage. Alchemy runs `pnpm build` for the static site.
+`live_mattriley` stage. Alchemy publishes the checked-in demo MP4 and poster to the provisioned R2 bucket before
+building the static site. Changes to the media, manifest or upload script trigger the upload.
+The existing production environment credentials authorize it.
 
 **One-time bootstrap, before landing the workflow:** restrict the GitHub
 `production` environment to `main`. Add a required reviewer if you want manual
@@ -56,16 +59,16 @@ For example, a `/sessions/` video could show how to plan, code, and resume. Use 
 throwaway workspace with no personal sessions or credentials visible.
 
 Put the captions in `video/captions/`. Publish the video files and any poster separately at
-public HTTPS URLs (for example, on an approved R2 media domain). Give changed media files
+the R2 media domain. Give changed media files
 new object names so caches don't serve old versions. Add an entry to
 `video/manifest.json`:
 
 ```json
 {
   "/sessions/": {
-    "mp4": "https://media.example.com/sessions.3af20000.mp4",
-    "webm": "https://media.example.com/sessions.302c9e19.webm",
-    "poster": "https://media.example.com/sessions.723a8a22.jpg",
+    "mp4": "https://panda-media.mattriley.tools/sessions.3af20000.mp4",
+    "webm": "https://panda-media.mattriley.tools/sessions.302c9e19.webm",
+    "poster": "https://panda-media.mattriley.tools/sessions.723a8a22.jpg",
     "captions": "sessions.en.vtt"
   }
 }
