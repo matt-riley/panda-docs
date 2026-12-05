@@ -41,10 +41,11 @@ for (const width of [320, 834, 1440]) {
           }
         }
 
+        // Row labels and column headings must never break inside a word.
         for (const table of main.querySelectorAll("table")) {
-          if (table.tHead.rows[0].cells.length !== 2) continue;
-          for (const row of table.rows) {
-            const label = row.cells[0];
+          const labels = new Set([...table.tHead.rows[0].cells]);
+          for (const row of table.rows) labels.add(row.cells[0]);
+          for (const label of labels) {
             const text = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
             const range = document.createRange();
             for (let node = text.nextNode(); node; node = text.nextNode()) {

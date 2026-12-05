@@ -1281,7 +1281,7 @@ table {
 }
 
 .table-scroll table {
-  min-width: 35rem;
+  min-width: 40rem;
   margin: 0;
 }
 
@@ -1291,10 +1291,21 @@ th:first-child:nth-last-child(2) {
 }
 
 th, td {
+  /* main's overflow-wrap: anywhere would let auto table layout shrink columns to one character */
+  overflow-wrap: break-word;
   border-bottom: 1px solid var(--line);
   padding: 0.55rem 0.75rem;
   text-align: left;
   vertical-align: top;
+}
+
+/* Long paths and URLs may break anywhere so they don't set a column's width. */
+td code {
+  overflow-wrap: anywhere;
+}
+
+.table-scroll :is(th, td):not(:first-child) {
+  min-width: 9rem;
 }
 
 tbody tr:nth-child(even) {
