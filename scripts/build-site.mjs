@@ -185,7 +185,7 @@ function render(markdown, file) {
 }
 
 const install =
-  '<div class="command"><code>brew install matt-riley/tools/panda</code><button data-copy aria-live="polite" hidden>Copy</button></div>';
+  '<div class="command"><code>brew install matt-riley/tools/panda</code><button data-copy aria-label="Copy" hidden>Copy</button><span role="status"></span></div>';
 const notes = {
   "getting-started":
     "Install Panda with Homebrew, connect a model and ask your first question from a project directory.",
@@ -411,7 +411,7 @@ for (const [i, page] of guides.entries()) {
       </ol>`
           : ""
       }
-      ${page.slug === "sessions" ? `<p>In <a href="/#demo">the checkout demo</a>, the words <strong>empty basket</strong> bring back the original question, the change to <code>pricing.rb</code> and four passing tests.</p>` : ""}
+      ${page.slug === "sessions" && players.has("/") ? `<p>In <a href="/#demo">the checkout demo</a>, the words <strong>empty basket</strong> bring back the original question, the change to <code>pricing.rb</code> and four passing tests.</p>` : ""}
     </header>
     ${players.get(page.href) ?? ""}
     ${outline ? `<details class="outline"><summary>On this page</summary>${outline}</details>` : ""}

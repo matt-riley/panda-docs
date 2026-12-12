@@ -41,7 +41,7 @@ for (const width of [320, 834, 1440]) {
         const problems = [];
         const viewport = document.documentElement.clientWidth;
         for (const element of main.querySelectorAll(
-          "h1, h2, h3, pre, video, .table-scroll, table, .terminal-bar",
+          "h1, h2, h3, pre, video, .table-scroll, table, .command",
         )) {
           if (element.matches(".table-scroll table")) continue;
           const { left, right } = element.getBoundingClientRect();
@@ -109,9 +109,15 @@ test("cover interactions work on repeated use", async () => {
   await page.goto(origin + "/");
   const nose = page.getByRole("button", { name: "Boop Panda’s nose" });
   await nose.click();
-  assert.equal(await page.getByRole("status").innerText(), "Boop!");
+  assert.equal(
+    await page.locator(".portrait").getByRole("status").innerText(),
+    "Boop!",
+  );
   await nose.press("Enter");
-  assert.equal(await page.getByRole("status").innerText(), "Prrrrr.");
+  assert.equal(
+    await page.locator(".portrait").getByRole("status").innerText(),
+    "Prrrrr.",
+  );
   const toggle = page.locator(".compact");
   await toggle.click();
   assert.equal(await toggle.innerText(), "Compact view");
@@ -150,4 +156,39 @@ test("chapter controls follow the film and public pages omit production credits"
       );
     }
   }
+});
+
+test("install feedback is announced separately and the reset is silent", async () => {
+  await page.goto(origin + "/getting-started/");
+  const command = page.locator(".command");
+  const button = command.getByRole("button", { name: "Copy", exact: true });
+  const status = command.getByRole("status");
+  await page.context().grantPermissions(["clipboard-write", "clipboard-read"]);
+  await button.click();
+  assert.equal(await button.getAttribute("aria-live"), null);
+  await status
+    .filter({ hasText: "Copied" })
+    .waitFor({ state: "attached", timeout: 3000 });
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    "brew install matt-riley/tools/panda",
+  );
+  await page.waitForFunction(
+    () => document.querySelector("[data-copy]").textContent === "Copy",
+    null,
+    { timeout: 4000 },
+  );
+  assert.equal(await status.textContent(), "");
+
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => {
+      throw new Error("Denied");
+    };
+  });
+  await button.press("Enter");
+  assert.equal(await status.textContent(), "Selected");
+  assert.equal(
+    await page.evaluate(() => window.getSelection().toString()),
+    "brew install matt-riley/tools/panda",
+  );
 });

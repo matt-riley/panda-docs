@@ -159,3 +159,19 @@ test("the Midnight Shift film, captions and chapters agree with the published as
   }
   assert.ok(end <= 60);
 });
+
+test("sessions links to the demo only when the homepage has a player", (t) => {
+  const { cwd, build, page } = fixture(t);
+  const sessions = () => page("sessions/index.html");
+  build();
+  assert.ok(!sessions().includes('href="/#demo"'));
+
+  manifest(cwd, "/", video);
+  writeFileSync(
+    join(cwd, "video/captions", video.captions),
+    "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nCheckout.\n",
+  );
+  build();
+  assert.match(page("index.html"), /id="demo"/);
+  assert.match(sessions(), /In <a href="\/#demo">the checkout demo<\/a>/);
+});
