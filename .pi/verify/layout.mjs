@@ -139,7 +139,10 @@ test("chapter controls follow the film and public pages omit production credits"
   for (const file of pages) {
     await page.goto(origin + "/" + file);
     assert.doesNotMatch(await page.content(), /\b(?:Lucy|Penny)\b|↗/i);
-    for (const link of await page.locator(".outline a").all()) {
+    const links = page.locator(".outline a");
+    assert.equal(await links.count(), await page.locator("article h2").count());
+    assert.equal(await links.locator("*").count(), 0);
+    for (const link of await links.all()) {
       assert.ok(
         await link.evaluate(
           (a) => document.getElementById(a.hash.slice(1)) !== null,

@@ -131,6 +131,7 @@ function render(markdown, file) {
   const ids = new Set(
     Array.from(layout("", "").matchAll(/\sid="([^"]+)"/g), ([, id]) => id),
   );
+  const outline = [];
   const text = new TextRenderer();
   const markdownRenderer = new Marked({
     renderer: {
@@ -158,6 +159,9 @@ function render(markdown, file) {
         let id = base;
         for (let i = 1; ids.has(id); i++) id = `${base}-${i}`;
         ids.add(id);
+        if (token.depth === 2) {
+          outline.push(`<a href="#${escape(id)}">${escape(label)}</a>`);
+        }
         return `<h${token.depth} id="${escape(id)}">${this.parser.parseInline(token.tokens)}</h${token.depth}>`;
       },
       link(token) {
@@ -176,7 +180,8 @@ function render(markdown, file) {
       },
     },
   });
-  return markdownRenderer.parse(markdown);
+  const body = markdownRenderer.parse(markdown);
+  return { body, outline: outline.join("") };
 }
 
 const install =
@@ -378,13 +383,7 @@ for (const [i, page] of guides.entries()) {
       ? `<a class="turn-next" href="${next.href}">Next · p${next.page}. ${escape(next.title)} <span aria-hidden="true">→</span></a>`
       : "",
   ].join("");
-  const body = render(markdown, file);
-  const outline = [...body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)]
-    .map(
-      ([, id, label]) =>
-        `<a href="#${id}">${label.replace(/<[^>]*>/g, "")}</a>`,
-    )
-    .join("");
+  const { body, outline } = render(markdown, file);
   const illustration = [
     "books",
     "search",
