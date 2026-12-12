@@ -4,6 +4,14 @@ Static documentation for [Panda](https://github.com/matt-riley/panda). The homep
 The build generates the guides listed in `scripts/build-site.mjs` from a pinned Panda
 commit. It skips internal plans, backlogs, and release procedures.
 
+## Midnight Shift
+
+The cover, task summaries and navigation live in scripts/build-site.mjs. The guide reference
+text comes from the pinned upstream sources. Use `PANDA_LOCAL_MEDIA=1 pnpm build` to preview
+the new video before publication. Serve that build locally with byte range support.
+Use a normal `pnpm build` for the production site with remote video URLs.
+The [film notes](video/demo/README.md) cover the Remotion render and upload process.
+
 ## Build and check
 
 Use Node 24.11.1 or newer, pnpm, and a Panda Git checkout at `../panda`.

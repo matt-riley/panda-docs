@@ -1,23 +1,21 @@
-# The empty basket
+# The empty basket bug
 
-The VHS tape drives the installed macOS Panda binary through two sessions. A loopback model
-requests real reads, edits and a Ruby test in a temporary checkout. The state directory is
-shared across both launches. A failed take retains its isolated workspace for diagnosis.
+The sixty-second Remotion film uses the real Panda terminal recording in
+`../studio/session.mp4` from the demo checkout. A scripted loopback model requests
+a read, an edit and a Ruby test. Panda performs those operations and reopens the
+saved session. Only the opening problem statement uses illustration alone.
+Lucy (Leeds, dry) narrates the film. Keep this production credit off the site.
+The recorded take lives in ../studio/take.mp3 and the spoken script in narration.txt.
+The input for the original terminal recording is preserved in session.tape, record.py
+and checkout/. Run bash capture.sh with Panda and VHS installed for a fresh take.
+Review the verified capture in this directory before replacing the studio copy.
+The cut list in ../studio/index.jsx maps narration times to source times and
+pixel crops. Recheck those against the new recording before rendering.
 
-From this directory, run `bash capture.sh`. Review the clip for the failing comparison,
-the edit, four passing assertions and the resumed transcript. The full-screen Panda UI and
-the loopback server require a host that permits local connections and the native file worker.
-
-The existing [ElevenLabs take](https://elevenlabs.io/app/flows/ZUZkpVfzu4zjqXmGe2Zd)
-uses voice `EoJcJCqGl8AAkApfVDnc`, generation `zUPXh4ajYGPLzy3fE7kP`.
-The edited `narration.mp3` includes same-voice pickup `65AFNAHbP5G8wlo5xdSu` for “Open the session picker”. The spoken copy is in `narration.txt`.
-Run `bash make-video.sh` to capture, verify and render. It reuses an existing verified clip.
-For manual preview, run `node prepare.mjs` to generate the artwork and design tokens from
-the documentation site. Preview with `pnpm dlx hyperframes@0.7.103 preview` and render from this directory with
-`pnpm dlx hyperframes@0.7.103 render --output panda-demo.mp4`.
-The composition timings are provisional until checked against the recording.
-
-The homepage manifest points to content-hashed objects on panda-media.mattriley.tools.
-The production Alchemy deploy uploads the finished MP4 and poster using the bucket output
-and the existing deployment credentials. Commit both files with the manifest when updating
-the demo. The source recording and narration are local production inputs.
+From video/studio run npm ci, then bash ../demo/make-video.sh with FFmpeg and Node
+installed. This renders the film, muxes the recorded voice, extracts a poster and
+refreshes the two SHA-256 addresses in ../manifest.json. Review the chapter times
+in scripts/build-site.mjs and the captions in video/captions after timing changes.
+Use PANDA_LOCAL_MEDIA=1 pnpm build from the site root for an offline preview.
+Run pnpm build without that flag before deploying. Production Alchemy uploads both
+objects using upload.sh.
