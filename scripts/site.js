@@ -1,6 +1,7 @@
 for (const button of document.querySelectorAll("[data-copy]")) {
   if (!navigator.clipboard) continue;
   button.hidden = false;
+  const status = button.nextElementSibling;
   let reset;
   button.addEventListener("click", async () => {
     const code = button.previousElementSibling;
@@ -11,8 +12,12 @@ for (const button of document.querySelectorAll("[data-copy]")) {
       window.getSelection()?.selectAllChildren(code);
       button.textContent = "Selected";
     }
+    status.textContent = button.textContent;
     clearTimeout(reset);
-    reset = setTimeout(() => (button.textContent = "Copy"), 1800);
+    reset = setTimeout(() => {
+      button.textContent = "Copy";
+      status.textContent = "";
+    }, 1800);
   });
 }
 
